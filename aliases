@@ -1,0 +1,29 @@
+alias ..='cd ..'
+alias ...='cd ..;cd ..'
+alias ....='cd ..;cd ..;cd ..'
+
+#alias to check the current role on aws
+alias who_aws='aws sts get-caller-identity'
+
+alias ls='ls --color=auto'
+alias la='ls -la'
+
+# History grep
+function hg() {
+    history | grep "$1";
+}
+
+alias idea='  /Applications/IntelliJ\ IDEA\ CE.app/Contents/MacOS/idea'
+alias pycharm='/Applications/PyCharm.app/Contents/MacOS/pycharm'
+alias python=python3
+alias py=python3
+
+getawskeys() {
+  echo "AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID;AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY"
+  echo "** Output coppied to clipboard **"
+  echo "AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID;AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY" | pbcopy
+}
+
+#docker aliases
+alias docstopall='docker stop $(docker ps -q)'
+alias docrmall='docker rm $(docker ps -aq)'

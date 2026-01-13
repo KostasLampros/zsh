@@ -1,0 +1,109 @@
+## autoload vcs and colors
+autoload -Uz vcs_info
+autoload -U colors && colors
+setopt prompt_subst
+
+# enable only git 
+zstyle ':vcs_info:*' enable git 
+
+# setup a hook that runs before every ptompt. 
+precmd_vcs_info() { vcs_info }
+precmd_functions+=( precmd_vcs_info )
+
+# add a function to check for untracked files in the directory.
+# from https://github.com/zsh-users/zsh/blob/master/Misc/vcs_info-examples
+zstyle ':vcs_info:git*+set-message:*' hooks git-untracked git-st
+# 
++vi-git-untracked(){
+    if [[ $(git rev-parse --is-inside-work-tree 2> /dev/null) == 'true' ]] && \
+        git status --porcelain | grep '??' &> /dev/null ; then
+        # This will show the marker if there are any untracked files in repo.
+        # If instead you want to show the marker only if there are untracked
+        # files in $PWD, use:
+        #[[ -n $(git ls-files --others --exclude-standard) ]] ; then
+        hook_com[staged]+='!' # signify new files with a bang
+    fi
+}
+
+### Compare local changes to remote changes
+
+### git: Show +N/-N when your local branch is ahead-of or behind remote HEAD.
+# Make sure you have added misc to your 'formats':  %m
+function +vi-git-st() {
+    local ahead behind
+    local -a gitstatus
+
+    # Exit early in case the worktree is on a detached HEAD
+    git rev-parse ${hook_com[branch]}@{upstream} >/dev/null 2>&1 || return 0
+
+    local -a ahead_and_behind=(
+        $(git rev-list --left-right --count HEAD...${hook_com[branch]}@{upstream} 2>/dev/null)
+    )
+
+    ahead=${ahead_and_behind[1]}
+    behind=${ahead_and_behind[2]}
+
+    (( $ahead )) && gitstatus+=( "+${ahead}" )
+    (( $behind )) && gitstatus+=( "-${behind}" )
+
+    hook_com[misc]+=${(j:/:)gitstatus}
+}
+
+zstyle ':vcs_info:*' check-for-changes true
+# zstyle ':vcs_info:git:*' formats " %r/%S %b %m%u%c "
+zstyle ':vcs_info:git:*' formats " %{$fg[blue]%}(%{$fg[red]%}%m%u%c%{$fg[yellow]%}%{$fg[magenta]%} %b%{$fg[blue]%})"
+
+
+# Define colors for specific roles
+typeset -gA AWS_ROLE_COLORS
+AWS_ROLE_COLORS=(
+    priogenprod     red
+    priogenshared   magenta
+    priogenacc      yellow
+    priogendev      green
+    master          blue
+    priogenpgsdev   magenta
+    priogenpgsprod  white
+)
+
+# Function to show AWS role segment
+PROMPT_ROLE_SEGMENT() {
+  if [[ -n "$AWS_USER_ID" ]]; then
+    echo " [☁️ %F{$AWS_USER_COLOR}${AWS_USER_ID}%f]"
+  fi
+}
+
+precmd_aws_identity() {
+  typeset -g AWS_USER_ID
+  typeset -g AWS_USER_COLOR
+
+  local raw_user_id
+  raw_user_id=$(aws sts get-caller-identity --query "UserId" --output text 2>/dev/null)
+
+  if [[ "$raw_user_id" == *:* ]]; then
+    local after_colon=${raw_user_id#*:}
+    AWS_USER_ID=${after_colon%%_*}
+  else
+    AWS_USER_ID=""
+  fi
+
+  AWS_USER_COLOR="${AWS_ROLE_COLORS[$AWS_USER_ID]:-white}"
+}
+
+
+
+precmd_functions+=( precmd_aws_identity )
+
+
+# format our main prompt for hostname current folder, and permissions.
+# PROMPT="%B%{$fg[blue]%}[%{$fg[white]%}%n%{$fg[red]%}@%{$fg[white]%}%m%{$fg[blue]%}] %(?:%{$fg_bold[green]%}➜ :%{$fg_bold[red]%}➜ )%{$fg[cyan]%}%c%{$reset_color%}"
+PROMPT='%B%F{white}%n%F{red}:%F{white}%2~%b$(PROMPT_ROLE_SEGMENT) %F{blue}%B%b%f '
+
+# PROMPT="%B%{$fg[blue]%}[%{$fg[white]%}c%{$fg[red]%}@%{$fg[white]%}m%{$fg[blue]%}] %(?:%{$fg_bold[green]%}➜ :%{$fg_bold[red]%}➜ )%{$fg[cyan]%}%c%{$reset_color%}"
+# PROMPT="%{$fg[green]%}%n@%m %~ %{$reset_color%}%#> "
+#PROMPT+="\${\${AWS_USER_ID}:+[☁️ %F{\${AWS_USER_COLOR}}\${AWS_USER_ID}%f ] }%F{blue}➜%f "
+#PROMPT+="\${\${AWS_USER_ID}:+%F{red}\${AWS_USER_ID}f)}}%F{blue}➜%f "
+#PROMPT+="[☁️ %F{\${AWS_USER_COLOR}}\${AWS_USER_ID}%f] %F{blue}➜%f "
+
+PROMPT+="\$vcs_info_msg_0_ "
+#PROMPT='%F{cyan}%n@%m%f %F{yellow}%~%f {\$AWS_USER_ID:+[%F{white}\${AWS_USER_ID}%f %# '
