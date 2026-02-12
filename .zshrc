@@ -3,7 +3,7 @@ HISTSIZE=5000
 SAVEHIST=5000
 
 # Set vim motions to terminal 
-# bindkey -v
+bindkey -v
 
 # Append to the history file, don’t overwrite it
 setopt appendhistory
@@ -58,6 +58,7 @@ source "$ZDOTDIR/functions"
 zsh_add_file "prompt" 
 zsh_add_file "aliases"
 zsh_add_file "sources"
+zsh_add_file "keys"
 
 
 # Plugins
@@ -88,3 +89,5 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export PATH="/opt/homebrew/opt/python@3.11/bin:$PATH"
 export EDITOR="nvim"
 
+
+. "$HOME/.local/bin/env"
