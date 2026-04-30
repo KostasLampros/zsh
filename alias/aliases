@@ -1,3 +1,5 @@
+# Added files 
+source "$ZDOTDIR/alias/venv.sh"
 alias ..='cd ..'
 alias ...='cd ..;cd ..'
 alias ....='cd ..;cd ..;cd ..'
@@ -18,14 +20,6 @@ alias idea='  /Applications/IntelliJ\ IDEA\ CE.app/Contents/MacOS/idea'
 alias pycharm='/Applications/PyCharm.app/Contents/MacOS/pycharm'
 alias python=python3
 alias py=python3
-# Actyivate environment with inputs
-venv() {
-  source ~/.virtualenv/$1/bin/activate
-}
-# List all available environments
-venvs() {
-  ls -1 ~/.virtualenv
-}
 
 getawskeys() {
   # echo "AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID;AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY"

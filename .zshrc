@@ -55,8 +55,8 @@ autoload -Uz colors && colors
 # Useful Functions 
 source "$ZDOTDIR/functions" 
 
-zsh_add_file "prompt" 
-zsh_add_file "aliases"
+zsh_add_file "prom/prompt" 
+zsh_add_file "alias/aliases"
 zsh_add_file "sources"
 zsh_add_file "keys"
 

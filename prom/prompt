@@ -63,7 +63,9 @@ AWS_ROLE_COLORS=(
     priogendev      green
     master          blue
     priogenpgsdev   magenta
+    pgsdev          magenta
     priogenpgsprod  white
+    data_admin      red
 )
 
 # Function to show AWS role segment
