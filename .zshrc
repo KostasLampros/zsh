@@ -1,6 +1,10 @@
+# zmodload zsh/zprof
 HISTFILE=~/.zsh_history
 HISTSIZE=5000
 SAVEHIST=5000
+
+autoload -Uz compinit
+compinit -C
 
 # Set vim motions to terminal 
 bindkey -v
@@ -66,12 +70,18 @@ zsh_add_plugin "zsh-users/zsh-autosuggestions"
 zsh_add_plugin "zsh-users/zsh-syntax-highlighting"
 
 
+# Java setup
+export JAVA_HOME=/opt/java21
+export PATH=$JAVA_HOME/bin:$PATH
+
+export MAVEN_HOME=/opt/maven
+export PATH=$MAVEN_HOME/bin:$PATH
 
 # ADD colors to LS_COLORS form the repo sharkdp/vivid
-#export LS_COLORS="$(vivid generate one-dark)"
+# export LS_COLORS="$(vivid generate one-dark)"
 
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+# export SDKMAN_DIR="$HOME/.sdkman"
+# [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 # Source - https://stackoverflow.com/a
 # Posted by Pamput
@@ -83,11 +93,12 @@ export SDKMAN_DIR="$HOME/.sdkman"
 # Retrieved 2025-11-19, License - CC BY-SA 4.0
 
 # Homebrew
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# Homebrew: Python
-export PATH="/opt/homebrew/opt/python@3.11/bin:$PATH"
-export EDITOR="nvim"
-
-
-. "$HOME/.local/bin/env"
+# eval "$(/opt/homebrew/bin/brew shellenv)"
+#
+# # Homebrew: Python
+# export PATH="/opt/homebrew/opt/python@3.11/bin:$PATH"
+# export EDITOR="nvim"
+#
+#
+# . "$HOME/.local/bin/env"
+# zprof

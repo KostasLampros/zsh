@@ -76,23 +76,25 @@ PROMPT_ROLE_SEGMENT() {
 }
 
 precmd_aws_identity() {
-  typeset -g AWS_USER_ID
-  typeset -g AWS_USER_COLOR
+    typeset -g AWS_USER_ID
+    typeset -g AWS_USER_COLOR
 
-  local raw_user_id
-  raw_user_id=$(aws sts get-caller-identity --query "UserId" --output text 2>/dev/null)
+    local now=$(date +%s)
 
-  if [[ "$raw_user_id" == *:* ]]; then
-    local after_colon=${raw_user_id#*:}
-    AWS_USER_ID=${after_colon%%_*}
-  else
-    AWS_USER_ID=""
-  fi
+    if [[ -n "$AWS_SESSION_EXPIRATION" ]]; then
+        _AWS_EXPIRATION=$(date -d "$AWS_SESSION_EXPIRATION" +%s 2>/dev/null)
+        if ((_AWS_EXPIRATION - now > 0)); then
+            AWS_USER_ID=${AWS_USER_ID}
+        else
+            AWS_USER_ID=""
+        fi
+    else
+      AWS_USER_ID=""
+    fi
 
-  AWS_USER_COLOR="${AWS_ROLE_COLORS[$AWS_USER_ID]:-white}"
+    AWS_USER_COLOR="${AWS_ROLE_COLORS[$AWS_USER_ID]:-white}"
+
 }
-
-
 
 precmd_functions+=( precmd_aws_identity )
 

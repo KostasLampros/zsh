@@ -1,0 +1,11 @@
+HISTFILE=~/.zsh_history
+HISTSIZE=5000
+SAVEHITS=5000
+
+# Set vim motions to terminal
+bindkey -v
+
+# Usefull functions
+source "$ZDOTDIR/functions"
+
+zsh_add_file "prom/prompt"
