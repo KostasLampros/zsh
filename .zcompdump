@@ -1,4 +1,4 @@
-#files: 1037	version: 5.9
+#files: 1042	version: 5.9
 
 _comps=(
 '-' '_precommand'
@@ -406,6 +406,7 @@ _comps=(
 'fc' '_fc'
 'fc-list' '_xft_fonts'
 'fc-match' '_xft_fonts'
+'fd' '_fd'
 'feh' '_feh'
 'fetch' '_fetch'
 'fetchmail' '_fetchmail'
@@ -532,6 +533,7 @@ _comps=(
 'git-upload-archive' '_git'
 'git-upload-pack' '_git'
 'gjoin' '_join'
+'glab' '_glab'
 'glance' '_openstack'
 'gln' '_ln'
 'global' '_global'
@@ -1271,6 +1273,7 @@ _comps=(
 'rubber-pipe' '_rubber'
 'ruby' '_ruby'
 'ruby-mri' '_ruby'
+'ruff' '_ruff'
 'run0' '_run0'
 'run-help' '_run-help'
 'rup' '_hosts'
@@ -1432,6 +1435,7 @@ _comps=(
 'systemd-cgtop' '_systemd'
 'systemd-delta' '_systemd-delta'
 'systemd-detect-virt' '_systemd'
+'systemd-hwdb' '_systemd-hwdb'
 'systemd-id128' '_systemd-id128'
 'systemd-inhibit' '_systemd-inhibit'
 'systemd-machine-id-setup' '_systemd'
@@ -1925,14 +1929,15 @@ bindkey '^[~' _bash_complete-word
 
 autoload -Uz _docker _docker-compose _alacritty _bat _bluetoothctl \
             _bootctl _busctl _bwrap _code _coredumpctl \
-            _curl _dnf5 _dolphin _firewalld _flatpak \
-            _hostnamectl _insmod _journalctl _kdeconnect _kde-inhibit \
-            _kernel-install _konsole _krunner _kscreen-doctor _libinput \
-            _localectl _loginctl _lsmod _networkctl _nvme \
-            _oomctl _p11-kit _plasmashell _podman _pulseaudio \
-            _resolvectl _rg _rmmod _run0 _sd_bus_address \
-            _sd_hosts_or_user_at_host _sd_machines _sd_outputmodes _sd_unit_files _skopeo \
-            _systemctl _systemd _systemd-analyze _systemd-delta _systemd-id128 \
+            _curl _dnf5 _docker _dolphin _fd \
+            _firewalld _flatpak _glab _hostnamectl _insmod \
+            _journalctl _kdeconnect _kde-inhibit _kernel-install _konsole \
+            _krunner _kscreen-doctor _libinput _localectl _loginctl \
+            _lsmod _networkctl _nvme _oomctl _p11-kit \
+            _plasmashell _podman _pulseaudio _resolvectl _rg \
+            _rmmod _ruff _run0 _sd_bus_address _sd_hosts_or_user_at_host \
+            _sd_machines _sd_outputmodes _sd_unit_files _skopeo _systemctl \
+            _systemd _systemd-analyze _systemd-delta _systemd-hwdb _systemd-id128 \
             _systemd-inhibit _systemd-path _systemd-run _systemd-tmpfiles _systemsettings \
             _timedatectl _toolbox _trust _udevadm _udisks2 \
             _upower _userdbctl _uv _uvx _varlinkctl \

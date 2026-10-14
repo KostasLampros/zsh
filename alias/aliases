@@ -16,7 +16,7 @@ function hg() {
 }
 
 # Python related aliases
-alias idea='/opt/idea-IU-261.23567.138/bin/idea.sh'
+alias idea='/opt/idea-IU-261.23567.138/bin/idea'
 alias pycharm='/Applications/PyCharm.app/Contents/MacOS/pycharm'
 alias python=python3
 alias py=python3
@@ -40,3 +40,8 @@ alias db_compare='/usr/bin/python3 /Users/kostas/Projects/customUtils/compare.py
 
 # Fedora specific
 alias sdnf='sudo dnf'
+
+# Flatpak Applications
+alias postman='flatpak run --branch=stable --arch=x86_64 --command=Postman --file-forwarding com.getpostman.Postman @@u %U @@'
+alias obsidian='flatpak run --branch=stable --arch=x86_64 --command=obsidian.sh --file-forwarding md.obsidian.Obsidian @@u %U @@'
+

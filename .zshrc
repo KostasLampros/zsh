@@ -77,6 +77,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 export MAVEN_HOME=/opt/maven
 export PATH=$MAVEN_HOME/bin:$PATH
 
+# Setup for claude
+export PATH="$HOME/.local/bin:$PATH"
+export CLAUDE_CONFIG_DIR="$HOME/.config/claude"
 # ADD colors to LS_COLORS form the repo sharkdp/vivid
 # export LS_COLORS="$(vivid generate one-dark)"
 
