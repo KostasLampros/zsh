@@ -1,4 +1,4 @@
-#files: 1042	version: 5.9
+#files: 1046	version: 5.9
 
 _comps=(
 '-' '_precommand'
@@ -403,6 +403,7 @@ _comps=(
 'extractres' '_psutils'
 'fakeroot' '_fakeroot'
 'false' '_nothing'
+'fastfetch' '_fastfetch'
 'fc' '_fc'
 'fc-list' '_xft_fonts'
 'fc-match' '_xft_fonts'
@@ -769,6 +770,7 @@ _comps=(
 'kpartx' '_kpartx'
 'kpdf' '_pdf'
 'krunner' '_krunner'
+'kscreenctl' '_kscreenctl'
 'kscreen-doctor' '_kscreen-doctor'
 'ksh' '_sh'
 'ksh88' '_sh'
@@ -1517,6 +1519,8 @@ _comps=(
 'ttyctl' '_ttyctl'
 'tunctl' '_uml'
 'tune2fs' '_tune2fs'
+'tuned' '_tuned'
+'tuned-adm' '_tuned-adm'
 'tunes2pod' '_gnupod'
 'tunes2pod.pl' '_gnupod'
 'twidge' '_twidge'
@@ -1799,6 +1803,7 @@ _comps=(
 'zmv' '_zmv'
 'zone' '_hosts'
 'zoneadm' '_zoneadm'
+'zoxide' '_zoxide'
 'zparseopts' '_zparseopts'
 'zpool' '_zfs'
 'zpty' '_zpty'
@@ -1929,19 +1934,20 @@ bindkey '^[~' _bash_complete-word
 
 autoload -Uz _docker _docker-compose _alacritty _bat _bluetoothctl \
             _bootctl _busctl _bwrap _code _coredumpctl \
-            _curl _dnf5 _docker _dolphin _fd \
-            _firewalld _flatpak _glab _hostnamectl _insmod \
-            _journalctl _kdeconnect _kde-inhibit _kernel-install _konsole \
-            _krunner _kscreen-doctor _libinput _localectl _loginctl \
-            _lsmod _networkctl _nvme _oomctl _p11-kit \
-            _plasmashell _podman _pulseaudio _resolvectl _rg \
-            _rmmod _ruff _run0 _sd_bus_address _sd_hosts_or_user_at_host \
-            _sd_machines _sd_outputmodes _sd_unit_files _skopeo _systemctl \
-            _systemd _systemd-analyze _systemd-delta _systemd-hwdb _systemd-id128 \
-            _systemd-inhibit _systemd-path _systemd-run _systemd-tmpfiles _systemsettings \
-            _timedatectl _toolbox _trust _udevadm _udisks2 \
-            _upower _userdbctl _uv _uvx _varlinkctl \
-            _wl-copy _wl-paste _wpctl _a2ps _a2utils \
+            _curl _dnf5 _docker _dolphin _fastfetch \
+            _fd _firewalld _flatpak _glab _hostnamectl \
+            _insmod _journalctl _kdeconnect _kde-inhibit _kernel-install \
+            _konsole _krunner _kscreenctl _kscreen-doctor _libinput \
+            _localectl _loginctl _lsmod _networkctl _nvme \
+            _oomctl _p11-kit _plasmashell _podman _pulseaudio \
+            _resolvectl _rg _rmmod _ruff _run0 \
+            _sd_bus_address _sd_hosts_or_user_at_host _sd_machines _sd_outputmodes _sd_unit_files \
+            _skopeo _systemctl _systemd _systemd-analyze _systemd-delta \
+            _systemd-hwdb _systemd-id128 _systemd-inhibit _systemd-path _systemd-run \
+            _systemd-tmpfiles _systemsettings _timedatectl _toolbox _trust \
+            _tuned _tuned-adm _udevadm _udisks2 _upower \
+            _userdbctl _uv _uvx _varlinkctl _wl-copy \
+            _wl-paste _wpctl _zoxide _a2ps _a2utils \
             _aap _abcde _absolute_command_paths _ack _acpi \
             _acpitool _acroread _adb _add-zle-hook-widget _add-zsh-hook \
             _alias _aliases _all_labels _all_matches _alsa-utils \

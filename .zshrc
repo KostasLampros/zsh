@@ -1,22 +1,29 @@
 # zmodload zsh/zprof
-HISTFILE=~/.zsh_history
+
+# =========================================================
+# History
+# =========================================================
+
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+# HISTFILE=~/.zsh_histfile
 HISTSIZE=5000
 SAVEHIST=5000
+
+setopt SHARE_HISTORY  # Share command history across all open shells
+setopt APPEND_HISTORY # Append to the history file, don’t overwrite it
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_FIND_NO_DUPS
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY         # show !!/!$ expansions for review instead of running them immediately
+setopt HIST_REDUCE_BLANKS  # strip superfluous whitespace before saving
+setopt EXTENDED_HISTORY    # record timestamp + duration (see: history -i)
+
 
 autoload -Uz compinit
 compinit -C
 
-# Set vim motions to terminal 
-bindkey -v
-
-# Append to the history file, don’t overwrite it
-setopt appendhistory
-
-# Share command history across all open shells
-setopt SHARE_HISTORY
-
-# Ignore duplicate commands and empty lines
-setopt HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 
 # History search using arrow keys
 autoload -U up-line-or-beginning-search down-line-or-beginning-search
@@ -26,7 +33,7 @@ bindkey '^[[A' up-line-or-beginning-search   # Up arrow
 bindkey '^[[B' down-line-or-beginning-search # Down arrow
 
 # different option setup
-setopt autocd extendedglob nomatch menucomplete 
+setopt extendedglob nomatch menucomplete 
 setopt interactive_comments
 
 # Disable Ctrl+S / Ctrl+Q flow control
@@ -36,9 +43,23 @@ stty start undef
 # disable visual highlight for pasted text on terminal
 zle_highlight=('paste:none')
 
-unsetopt BEEP
+# =========================================================
+# Shell behaviour
+# =========================================================
+setopt AUTOCD
+setopt NOBEEP
+setopt NUMERIC_GLOB_SORT  # sort file10 after file9, not after file1
+# unsetopt BEEP
+
+# Set vim motions to terminal 
+bindkey -v
 
 # completions 
+# Initialize completion with cached metadata file
+# (dir must exist, otherwise the dump is never written and compinit rescans every startup)
+[[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+
 fpath=(~/.config/zsh/completions $fpath)
 autoload -Uz compinit && compinit 
 zstyle ':completion:*' menu select 
@@ -47,6 +68,10 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
 zmodload zsh/complist 
 # compinit 
 _comp_options+=(globdots) # Include hidden files.
+
+
+
+
 
 autoload -U up-line-or-beginning-search 
 autoload -U down-line-or-beginning-search 
@@ -105,3 +130,11 @@ export CLAUDE_CONFIG_DIR="$HOME/.config/claude"
 #
 # . "$HOME/.local/bin/env"
 # zprof
+#
+
+# =========================================================
+# Smart directory navigation
+# =========================================================
+# Initialize zoxide (must come after compinit so its `z` completions get registered)
+eval "$(zoxide init zsh)"
+
